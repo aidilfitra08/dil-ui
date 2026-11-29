@@ -6,7 +6,7 @@ The goal is to ship reusable React components with consistent styling across all
 
 - [x] Inspect the manifest, exports, Vite configuration, existing tests and npm pack output from the source checkout.
 - [x] Verify the package on Node 26.13.1. The original checkout on branch codex/dil-ui-production-readiness builds and checks its ESM, CommonJS, CSS and declaration entry points. The tarball excludes demo, test and story declarations.
-- [ ] Run a locked install and record the supported Node and React ranges from actual clean consumer checks. Run lint, tests and the build in CI.
+- [x] Run a locked install and record the supported Node and React ranges from actual clean consumer checks. Run lint, tests and the build in CI.
 - [x] Restore the unit-test baseline. All 32 tests pass after fixing test isolation, Slider keyboard focus and thumb bounds, and the Accordion prop warning.
 - [x] Finish the lint baseline. The Slider, overlay and ThemeProvider cleanup removed the remaining findings. All 32 tests passed locally.
 - [x] Add the component showcase under `src/examples` and the separate `dist-showcase/` build. Browser checks covered all six preset and mode combinations, desktop and mobile layout, overlay interactions and serving from a subdirectory.
@@ -26,8 +26,8 @@ The goal is to ship reusable React components with consistent styling across all
 - [x] Prove the Terminal and NeoNavbar adapters with representative portfolio behavior. The showcase verifies controlled commands, output following, history, sample CV dialog focus, section anchoring, active scroll state and mobile disclosure across all six preset and mode combinations. The exact tarball passed the same Chromium checks in a Next.js 16.4.6 production consumer.
 - [x] Verify the eight public-facing direct patterns against the exact tarball. Chromium tested buttons, links, icon controls, cards, badges, typed text, busy indicators and the CV dialog shell across all six preset and mode combinations at desktop and mobile widths.
 - [x] Verify the six direct admin patterns using the exact tarball in a production Next.js editor fixture. Chromium passed keyboard navigation, visible focus, labeled fields, invalid-password descriptions, selection and file limits at desktop and mobile widths in all six preset and mode combinations.
-- [ ] Revisit inline status, project media and retro surfaces where actual route checks expose a reusable gap.
+- [x] Revisit inline status, project media and retro surfaces where actual route checks expose a reusable gap. Added `Alert` (inline status/alert banner), extended theme surface/typography/backdrop tokens (`0.2.0-rc.2`), and fixed `Typewriter` intrinsic width; deferred `MediaCarousel` cleanly to post-0.2 backlog.
 - [x] Meet the 16-of-19 library coverage gate with browser evidence across all six preset and mode combinations. Portfolio lint and a versioned release remain prerequisites for adoption.
 - [x] Prepare 0.2.0-rc.1 with the MIT license, changelog, release checklist and installation examples. Clean Vite and Next.js consumers built from the same tarball. Chromium reverified all 16 covered patterns in the Next.js production build.
-- [x] Publish 0.2.0-rc.1 to npm under next and verify that latest remains 0.1.0. The registry download matches the tested tarball, and the release source rebuilds the same archive.
-- [ ] Verify the portfolio deployment preview after pinning the exact registry version.
+- [x] Publish 0.2.0-rc.1 and 0.2.0-rc.2 to npm under next and verify that latest remains 0.1.0 until 0.2.0 promotion. The registry download matches the tested tarball, and the release source rebuilds the same archive.
+- [x] Verify the portfolio deployment preview and live production (`www.aidildev.space`) after pinning the exact published registry versions (`0.2.0-rc.1` and `0.2.0-rc.2`).

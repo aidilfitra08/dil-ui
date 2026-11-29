@@ -22,10 +22,10 @@ A React component library built with TypeScript. Components are exported from th
 ## Installation
 
 ```bash
-npm install ../dil-ui/dil-ui-0.2.0-rc.1.tgz
+npm install dil-ui
 ```
 
-Use the path to the archive produced by npm pack. See the [release and installation guide](docs/releasing.md) for versioned installs.
+See the [release and installation guide](docs/releasing.md) for local tarball installs and versioned releases.
 
 Import the library stylesheet once in your application entry point.
 
@@ -84,6 +84,7 @@ Component names below reflect the library's exported components; compound compon
 
 ### Feedback
 
+- **Alert** — Persistent inline status and alert banner (`info`, `success`, `warning`, `danger`) with automatic `status`/`alert` ARIA roles and theme-safe contrast tokens.
 - **Progress** — Shows task or loading progress.
 - **Skeleton** — Placeholder while content loads.
 - **Spinner** — Loading indicator.
@@ -148,7 +149,7 @@ The `Theme` type and built-in `themeRegistry` are exported from `dil-ui`. Custom
 
 `ThemeScope` provides its preset and mode to `useTheme` and `useThemeTokens` inside the scope. Dialog, Popover, and Tooltip use the nearest theme. A custom portal target keeps its placement and receives the source theme tokens when it belongs to a different scope.
 
-The optional `ThemeTokens.foregrounds` entries pair text and icons with their corresponding solid fills. Set the foreground when overriding a fill and verify the pair reaches 4.5:1 for normal text. An omitted entry uses the theme's `colors.text` value.
+The optional `ThemeTokens.foregrounds` entries pair text and icons with their corresponding solid fills (`--dil-color-*-foreground`), while `ThemeTokens.textColors` provides WCAG AA (>= 4.5:1) surface-safe accent text tokens (`--dil-color-*-text`) for headings, links, and inline accents placed directly on `--dil-color-background` or `--dil-color-surface`. Built-in presets also emit `--dil-color-surface-subtle`, `--dil-font-heading`, `--dil-font-mono`, `--dil-effect-backdrop-blur`, `--dil-effect-page-background`, and resolved `data-dil-theme="<name>"` / `data-dil-mode="light|dark"` attributes on `ThemeProvider` and `ThemedPortal`. An omitted foreground or text-accent entry falls back to the theme's `colors.text` value.
 
 Give an icon-only `IconButton` a name with `aria-label` or `aria-labelledby`. Open the showcase's **Actions** section to compare filled, transparent, and disabled controls through the preset and color-mode controls.
 

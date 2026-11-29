@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0
+
+First production-verified 0.2 release combining all `0.2.0-rc.1` and `0.2.0-rc.2` improvements:
+
+- **Packaged distribution & style isolation:** Ship ESM, CommonJS, TypeScript declarations, and an explicit `dil-ui/styles.css` entry with component-scoped CSS and private Tailwind properties.
+- **SSR & multi-theme token system:** Render full theme tokens in server HTML across `neobrutalism`, `glassmorphism`, and `retroterminal` in `light`, `dark`, and `system` modes, with resolved `data-dil-theme="<name>"` and `data-dil-mode="light|dark"` attributes on `ThemeProvider` and `ThemedPortal`.
+- **WCAG AA contrast & extended tokens:** Emit surface-safe `--dil-color-*-text` (>= 4.5:1 verified on background and composited surface), `--dil-color-*-foreground`, `--dil-color-surface-subtle`, `--dil-font-heading`, `--dil-font-mono`, `--dil-effect-backdrop-blur` (consumed by `Card`), and `--dil-effect-page-background`, with deterministic fallbacks for custom themes.
+- **Components & accessibility:** Add accessible inline `Alert` (`info`, `success`, `warning`, `danger` with automatic `status`/`alert` roles), fix `Typewriter` intrinsic `ch` width interpolation, add `followOutput` to `Terminal`, harden `NeoNavbar` mobile disclosure/focus/anchoring, enforce `FileInput` limits, and preserve theme scope across `Dialog`, `Popover`, and `Tooltip` portals.
+- **Production verification:** Verified in CI and live production Next.js 16.4.6 + React 19.3.0 consumer (`www.aidildev.space`).
+
 ## 0.2.0-rc.2
 
 - Emit WCAG AA (>= 4.5:1) surface-safe text accent tokens (`--dil-color-*-text`) and `--dil-color-surface-subtle` across all three built-in presets in light and dark modes, with deterministic fallbacks for custom themes.
