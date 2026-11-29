@@ -8,17 +8,18 @@ export const glassmorphismTheme: Theme = {
       secondary: "#D97706",
       background: "#DDEBFA",
       surface: "rgba(255, 255, 255, 0.68)",
+      surfaceSubtle: "rgba(255, 255, 255, 0.52)",
       text: "#123047",
       border: "rgba(18, 48, 71, 0.2)",
       success: "#15803D",
       warning: "#B45309",
       danger: "#B91C1C",
-      muted: "#5B7284",
+      muted: "#445B6E",
       info: "#0369A1",
       paper: "rgba(255, 255, 255, 0.82)",
       ink: "#123047",
       terminal: "#0F766E",
-      overlay: "rgba(221, 235, 250, 0.72)",
+      overlay: "rgba(221, 235, 250, 0.78)",
     },
     foregrounds: {
       primary: "#FFFFFF",
@@ -28,6 +29,15 @@ export const glassmorphismTheme: Theme = {
       danger: "#FFFFFF",
       info: "#FFFFFF",
       muted: "#FFFFFF",
+    },
+    textColors: {
+      primary: "#0D625B",
+      secondary: "#8C4700",
+      success: "#14632D",
+      warning: "#8C4700",
+      danger: "#A61B1B",
+      info: "#035A8C",
+      muted: "#3F5668",
     },
     spacing: {
       xs: "4px",
@@ -54,7 +64,10 @@ export const glassmorphismTheme: Theme = {
       "2xl": "0 36px 72px rgba(18, 48, 71, 0.28)",
     },
     typography: {
-      fontFamily: "Georgia, Cambria, serif",
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      headingFontFamily: 'Georgia, Cambria, "Times New Roman", serif',
+      monoFontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
       fontSizes: {
         xs: "12px",
         sm: "14px",
@@ -75,6 +88,9 @@ export const glassmorphismTheme: Theme = {
       grid: "rgba(15, 118, 110, 0.1)",
       glow: "rgba(15, 118, 110, 0.24)",
       paperTexture: "none",
+      backdropBlur: "blur(14px)",
+      pageBackground:
+        "radial-gradient(circle at 12% 16%, rgba(15, 118, 110, 0.14), transparent 42%), radial-gradient(circle at 86% 14%, rgba(217, 119, 6, 0.12), transparent 38%), radial-gradient(circle at 50% 82%, rgba(3, 105, 161, 0.12), transparent 45%)",
     },
   },
   dark: {
@@ -83,6 +99,7 @@ export const glassmorphismTheme: Theme = {
       secondary: "#FBBF24",
       background: "#102235",
       surface: "rgba(20, 42, 62, 0.72)",
+      surfaceSubtle: "rgba(12, 27, 43, 0.78)",
       text: "#E7F4FF",
       border: "rgba(231, 244, 255, 0.22)",
       success: "#4ADE80",
@@ -93,7 +110,7 @@ export const glassmorphismTheme: Theme = {
       paper: "rgba(20, 42, 62, 0.84)",
       ink: "#08131F",
       terminal: "#5EEAD4",
-      overlay: "rgba(16, 34, 53, 0.76)",
+      overlay: "rgba(16, 34, 53, 0.82)",
     },
     foregrounds: {
       primary: "#000000",
@@ -103,6 +120,15 @@ export const glassmorphismTheme: Theme = {
       danger: "#000000",
       info: "#000000",
       muted: "#000000",
+    },
+    textColors: {
+      primary: "#5EEAD4",
+      secondary: "#FCD34D",
+      success: "#6EE7B7",
+      warning: "#FCD34D",
+      danger: "#FCA5A5",
+      info: "#7DD3FC",
+      muted: "#B4C6D6",
     },
     spacing: {
       xs: "4px",
@@ -129,7 +155,10 @@ export const glassmorphismTheme: Theme = {
       "2xl": "0 36px 72px rgba(0, 0, 0, 0.45)",
     },
     typography: {
-      fontFamily: "Georgia, Cambria, serif",
+      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      headingFontFamily: 'Georgia, Cambria, "Times New Roman", serif',
+      monoFontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
       fontSizes: {
         xs: "12px",
         sm: "14px",
@@ -150,6 +179,9 @@ export const glassmorphismTheme: Theme = {
       grid: "rgba(94, 234, 212, 0.14)",
       glow: "rgba(94, 234, 212, 0.28)",
       paperTexture: "none",
+      backdropBlur: "blur(14px)",
+      pageBackground:
+        "radial-gradient(circle at 12% 16%, rgba(94, 234, 212, 0.12), transparent 44%), radial-gradient(circle at 86% 18%, rgba(251, 191, 36, 0.09), transparent 40%), radial-gradient(circle at 50% 84%, rgba(125, 211, 252, 0.1), transparent 45%)",
     },
   },
 };

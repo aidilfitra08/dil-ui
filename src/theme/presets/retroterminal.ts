@@ -9,12 +9,13 @@ export const retroTerminalTheme: Theme = {
       secondary: "#FFB000",
       background: "#F5F1E8",
       surface: "#FAF8F3",
+      surfaceSubtle: "#EFEAE0",
       text: "#2A2A2A",
       border: "rgba(42, 42, 42, 0.2)",
       success: "#4CAF50",
       warning: "#FFB000",
       danger: "#FF6B6B",
-      muted: "#6B6B6B",
+      muted: "#575752",
       info: "#00D9FF",
       paper: "#FFFDF8",
       ink: "#1A1A1A",
@@ -29,6 +30,15 @@ export const retroTerminalTheme: Theme = {
       danger: "#000000",
       info: "#000000",
       muted: "#FFFFFF",
+    },
+    textColors: {
+      primary: "#166534",
+      secondary: "#8A4B00",
+      success: "#166534",
+      warning: "#8A4B00",
+      danger: "#B91C1C",
+      info: "#00647A",
+      muted: "#52524E",
     },
     spacing: {
       xs: "4px",
@@ -56,6 +66,8 @@ export const retroTerminalTheme: Theme = {
     },
     typography: {
       fontFamily: '"Courier New", Courier, monospace',
+      headingFontFamily: '"Courier New", Courier, monospace',
+      monoFontFamily: '"Courier New", Courier, monospace',
       fontSizes: {
         xs: "12px",
         sm: "14px",
@@ -77,6 +89,9 @@ export const retroTerminalTheme: Theme = {
       glow: "rgba(0, 255, 65, 0.3)",
       paperTexture:
         "repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, 0.01) 2px 4px)",
+      backdropBlur: "none",
+      pageBackground:
+        "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.025) 2px, rgba(0, 0, 0, 0.025) 4px)",
     },
   },
   dark: {
@@ -85,12 +100,13 @@ export const retroTerminalTheme: Theme = {
       secondary: "#FFB000",
       background: "#0D0D0D",
       surface: "#1A1A1A",
+      surfaceSubtle: "#121412",
       text: "#FFFFFF",
       border: "rgba(0, 255, 65, 0.3)",
       success: "#00FF41",
       warning: "#FFB000",
       danger: "#FF6B6B",
-      muted: "#999999",
+      muted: "#A3A3A3",
       info: "#00D9FF",
       paper: "#1A1A1A",
       ink: "#0A0A0A",
@@ -105,6 +121,15 @@ export const retroTerminalTheme: Theme = {
       danger: "#000000",
       info: "#000000",
       muted: "#000000",
+    },
+    textColors: {
+      primary: "#00FF41",
+      secondary: "#FFB000",
+      success: "#00FF41",
+      warning: "#FFB000",
+      danger: "#FF8080",
+      info: "#38E8FF",
+      muted: "#A3A8A3",
     },
     spacing: {
       xs: "4px",
@@ -132,6 +157,8 @@ export const retroTerminalTheme: Theme = {
     },
     typography: {
       fontFamily: '"Courier New", Courier, monospace',
+      headingFontFamily: '"Courier New", Courier, monospace',
+      monoFontFamily: '"Courier New", Courier, monospace',
       fontSizes: {
         xs: "12px",
         sm: "14px",
@@ -153,6 +180,9 @@ export const retroTerminalTheme: Theme = {
       glow: "rgba(0, 255, 65, 0.5)",
       paperTexture:
         "repeating-linear-gradient(90deg, transparent 0 2px, rgba(255, 255, 255, 0.01) 2px 4px)",
+      backdropBlur: "none",
+      pageBackground:
+        "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px)",
     },
   },
 };

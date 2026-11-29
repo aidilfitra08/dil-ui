@@ -19,6 +19,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       "bg-[var(--dil-color-surface)]",
       "text-[var(--dil-color-text)]",
       "shadow-[var(--dil-shadow-sm)]",
+      "[backdrop-filter:var(--dil-effect-backdrop-blur,none)]",
       paddingClasses[padding],
       className,
     );

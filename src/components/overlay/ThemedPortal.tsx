@@ -22,7 +22,11 @@ export function ThemedPortal({ children, container, reference }: ThemedPortalPro
   return (
     <FloatingPortal root={container ?? source}>
       {needsTheme ? (
-        <div data-dil-theme style={{ ...getThemeStyles(theme.tokens), display: "contents" }}>
+        <div
+          data-dil-theme={theme.theme.name}
+          data-dil-mode={theme.resolvedMode}
+          style={{ ...getThemeStyles(theme.tokens), display: "contents" }}
+        >
           {children}
         </div>
       ) : children}

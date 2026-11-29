@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-rc.2
+
+- Emit WCAG AA (>= 4.5:1) surface-safe text accent tokens (`--dil-color-*-text`) and `--dil-color-surface-subtle` across all three built-in presets in light and dark modes, with deterministic fallbacks for custom themes.
+- Add multi-role typography tokens (`--dil-font-heading`, `--dil-font-mono`) and extended effect tokens (`--dil-effect-backdrop-blur`, `--dil-effect-page-background`) with frosted backdrop support on `Card`.
+- Expose resolved `data-dil-theme="<name>"` and `data-dil-mode="light|dark"` attributes on `ThemeProvider` and `ThemedPortal` wrappers.
+
 ## 0.2.0-rc.1
 
 - Package ESM, CommonJS, TypeScript declarations and an explicit stylesheet entry. Scope library CSS to component markup and give Tailwind properties private names.

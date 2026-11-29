@@ -27,6 +27,8 @@ describe("theme rendering", () => {
         const [wrapper] = scopesFrom(renderToString(
           <ThemeProvider theme={theme} mode={mode}><ThemeReading /></ThemeProvider>,
         ));
+        expect(wrapper.getAttribute("data-dil-theme")).toBe(theme.name);
+        expect(wrapper.getAttribute("data-dil-mode")).toBe(mode);
         expect(wrapper.style.getPropertyValue("--dil-color-surface")).toBe(theme[mode].colors.surface);
         expect(wrapper.style.getPropertyValue("--dil-radius-md")).toBe(theme[mode].radius.md);
         expect(wrapper.style.getPropertyValue("--dil-font-family")).toBe(theme[mode].typography.fontFamily);
@@ -63,6 +65,8 @@ describe("theme rendering", () => {
       document.body.append(container);
       const hydrated = render(view, { container, hydrate: true, onRecoverableError });
       expect(screen.getByRole("status")).toHaveTextContent("dark");
+      expect(container.firstElementChild).toHaveAttribute("data-dil-theme", "glassmorphism");
+      expect(container.firstElementChild).toHaveAttribute("data-dil-mode", "dark");
 
       act(() => {
         preference.matches = false;
@@ -70,6 +74,7 @@ describe("theme rendering", () => {
       });
 
       expect(container.firstElementChild).toHaveStyle({ "--dil-color-surface": theme.light.colors.surface });
+      expect(container.firstElementChild).toHaveAttribute("data-dil-mode", "light");
       expect(screen.getByRole("status")).toHaveTextContent("light");
       expect(onRecoverableError).not.toHaveBeenCalled();
       hydrated.unmount();
