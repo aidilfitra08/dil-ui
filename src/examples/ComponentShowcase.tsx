@@ -57,6 +57,7 @@ import { Marquee } from "../components/effects/Marquee";
 import { TextHover } from "../components/effects/TextHover";
 import { Terminal } from "../components/effects/Terminal";
 import { Typewriter } from "../components/effects/Typewriter";
+import { Alert } from "../components/feedback/Alert";
 import { Spinner } from "../components/feedback/Spinner";
 import { ToastProvider, useToast } from "../components/feedback/Toast";
 
@@ -1446,6 +1447,20 @@ function ComponentShowcase() {
                     <Spinner size="sm" />
                     <Spinner />
                     <Spinner size="lg" label="Loading preview" />
+                  </div>
+                  <div className="w-full max-w-md space-y-2.5">
+                    <Alert variant="info" title="Heads up">
+                      Inline alerts inherit active theme tokens automatically.
+                    </Alert>
+                    <Alert variant="success" title="Saved">
+                      Changes persisted cleanly.
+                    </Alert>
+                    <Alert variant="warning" title="Review required">
+                      Double-check permissions before continuing.
+                    </Alert>
+                    <Alert variant="danger" title="Blocked">
+                      Unsafe URL protocol rejected.
+                    </Alert>
                   </div>
                   <MultiSelect
                     className="max-w-xs"

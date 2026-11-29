@@ -24,18 +24,24 @@ npm install ../dil-ui/dil-ui-0.2.0-rc.1.tgz
 
 ## Publish and install from npm
 
-The public npm registry lists dil-dev as the maintainer of dil-ui, 0.1.0 as latest, and 0.2.0-rc.1 under next. Use the maintainer account to sign in and verify the account before publishing.
+The public npm registry lists `dil-dev` as the maintainer of `dil-ui`. Use the maintainer account to sign in and verify the account before publishing.
 
 ~~~sh
 npm login --registry=https://registry.npmjs.org
 npm whoami --registry=https://registry.npmjs.org
 ~~~
 
-Publish the verified archive after approval. The command below records the 0.2.0-rc.1 publication. For a new candidate, use its new archive name and version. The next tag keeps 0.1.0 on latest during evaluation.
+For a stable `latest` release (such as `0.2.0`):
 
 ~~~sh
-npm publish ./dil-ui-0.2.0-rc.1.tgz --access public --tag next --registry=https://registry.npmjs.org
-npm view dil-ui@0.2.0-rc.1 dist.integrity --registry=https://registry.npmjs.org
+npm publish --access public --registry=https://registry.npmjs.org
+npm view dil-ui dist-tags --registry=https://registry.npmjs.org
+~~~
+
+For a prerelease candidate (keeping `latest` unchanged):
+
+~~~sh
+npm publish --access public --tag next --registry=https://registry.npmjs.org
 ~~~
 
 In the portfolio, pin the exact version after publication. Verify npm ci, route types and the production build from the updated lockfile, then run the affected route checks in a deployment preview before production.
