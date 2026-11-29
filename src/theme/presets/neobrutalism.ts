@@ -10,6 +10,7 @@ export const neoBrutalismTheme: Theme = {
 
       background: "#FFFDF8",
       surface: "#FFFFFF",
+      surfaceSubtle: "#F5F0DF",
 
       text: "#000000",
       border: "#000000",
@@ -33,6 +34,15 @@ export const neoBrutalismTheme: Theme = {
       danger: "#000000",
       info: "#000000",
       muted: "#FFFFFF",
+    },
+    textColors: {
+      primary: "#121212",
+      secondary: "#A61B46",
+      success: "#146326",
+      warning: "#7A5200",
+      danger: "#B41538",
+      info: "#005E73",
+      muted: "#4B4731",
     },
     spacing: {
       xs: "6px",
@@ -63,6 +73,9 @@ export const neoBrutalismTheme: Theme = {
 
     typography: {
       fontFamily: "Lexend, Arial Black, Arial, sans-serif",
+      headingFontFamily: "Lexend, Arial Black, Arial, sans-serif",
+      monoFontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
       fontSizes: {
         xs: "10px",
         sm: "14px",
@@ -83,6 +96,8 @@ export const neoBrutalismTheme: Theme = {
       grid: "rgba(0, 0, 0, 0.06)",
       glow: "rgba(255, 230, 0, 0.25)",
       paperTexture: "none",
+      backdropBlur: "none",
+      pageBackground: "radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px)",
     },
   },
 
@@ -93,6 +108,7 @@ export const neoBrutalismTheme: Theme = {
 
       background: "#121212",
       surface: "#222222",
+      surfaceSubtle: "#181818",
 
       text: "#FFFFFF",
       border: "#FFFFFF",
@@ -116,6 +132,15 @@ export const neoBrutalismTheme: Theme = {
       danger: "#000000",
       info: "#000000",
       muted: "#000000",
+    },
+    textColors: {
+      primary: "#FFE600",
+      secondary: "#FF8DA3",
+      success: "#6BFF2B",
+      warning: "#FFE600",
+      danger: "#FF8DA3",
+      info: "#47F3FF",
+      muted: "#C2C2C2",
     },
     spacing: {
       xs: "6px",
@@ -146,6 +171,9 @@ export const neoBrutalismTheme: Theme = {
 
     typography: {
       fontFamily: "Lexend, Arial Black, Arial, sans-serif",
+      headingFontFamily: "Lexend, Arial Black, Arial, sans-serif",
+      monoFontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
       fontSizes: {
         xs: "10px",
         sm: "14px",
@@ -166,6 +194,8 @@ export const neoBrutalismTheme: Theme = {
       grid: "rgba(255, 255, 255, 0.08)",
       glow: "rgba(255, 230, 0, 0.3)",
       paperTexture: "none",
+      backdropBlur: "none",
+      pageBackground: "radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px)",
     },
   },
 };

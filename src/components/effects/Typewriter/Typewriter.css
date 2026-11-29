@@ -8,6 +8,7 @@
 	animation: dil-typewriter-reveal var(--dil-typewriter-duration) steps(var(--dil-typewriter-steps), end) both;
 	border-right: 1px solid currentcolor;
 	display: inline-block;
+	max-width: 100%;
 	overflow: hidden;
 	white-space: nowrap;
 }

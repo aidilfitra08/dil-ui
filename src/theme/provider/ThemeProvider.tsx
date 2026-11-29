@@ -58,7 +58,12 @@ export function ThemeProvider({
       }}
     >
       <ThemeHostContext.Provider value={host}>
-        <div ref={setHost} data-dil-theme style={style}>
+        <div
+          ref={setHost}
+          data-dil-theme={resolvedTheme.name}
+          data-dil-mode={resolvedMode}
+          style={style}
+        >
           {children}
         </div>
       </ThemeHostContext.Provider>
