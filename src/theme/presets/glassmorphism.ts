@@ -39,6 +39,15 @@ export const glassmorphismTheme: Theme = {
       info: "#035A8C",
       muted: "#3F5668",
     },
+    foregrounds: {
+      primary: "#FFFFFF",
+      secondary: "#000000",
+      success: "#FFFFFF",
+      warning: "#FFFFFF",
+      danger: "#FFFFFF",
+      info: "#FFFFFF",
+      muted: "#FFFFFF",
+    },
     spacing: {
       xs: "4px",
       sm: "8px",
@@ -129,6 +138,15 @@ export const glassmorphismTheme: Theme = {
       danger: "#FCA5A5",
       info: "#7DD3FC",
       muted: "#B4C6D6",
+    },
+    foregrounds: {
+      primary: "#000000",
+      secondary: "#000000",
+      success: "#000000",
+      warning: "#000000",
+      danger: "#000000",
+      info: "#000000",
+      muted: "#000000",
     },
     spacing: {
       xs: "4px",
