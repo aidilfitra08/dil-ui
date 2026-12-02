@@ -160,8 +160,8 @@ export function NeoNavbar({
         inert={!menuOpen}
         aria-hidden={!menuOpen}
         className={cn(
-          "dil-navbar-drawer fixed right-0 top-0 z-50 h-dvh w-[min(20rem,88vw)] flex-col overflow-y-auto border-l-[3px] border-(--dil-color-border) bg-(--dil-color-surface) p-(--dil-spacing-md) shadow-[-4px_0_0_var(--dil-color-border)]",
-          menuOpen ? "translate-x-0" : "translate-x-full",
+          "fixed right-0 top-0 z-50 h-dvh w-[min(20rem,88vw)] flex-col overflow-y-auto border-l-[3px] border-(--dil-color-border) bg-(--dil-color-surface) p-(--dil-spacing-md) shadow-[-4px_0_0_var(--dil-color-border)]",
+          menuOpen ? "dil-navbar-drawer translate-x-0" : "hidden",
         )}
       >
         <div className="mb-6 flex items-center justify-between border-b-2 border-(--dil-color-border) pb-4">

@@ -11,11 +11,13 @@ it("hides the inactive drawer, focuses it when opened, and restores focus on Esc
   const toggle = screen.getByRole("button", { name: "Open navigation menu" });
   const drawer = document.getElementById(toggle.getAttribute("aria-controls")!)!;
   expect(drawer).toHaveAttribute("inert");
+  expect(drawer.className).toContain("hidden");
   expect(within(drawer).queryByRole("link")).not.toBeInTheDocument();
 
   await user.click(toggle);
   expect(toggle).toHaveAttribute("aria-expanded", "true");
   expect(drawer).not.toHaveAttribute("inert");
+  expect(drawer.className).not.toContain("hidden");
   expect(within(drawer).getByRole("button", { name: "Close navigation menu" })).toHaveFocus();
 
   await user.keyboard("[Escape]");

@@ -4,12 +4,22 @@ import type { Theme } from "../types/theme";
 import type { ThemeName } from "../presets";
 import { ThemeProvider } from "./ThemeProvider";
 
-interface ThemeScopeProps {
+export interface ThemeScopeProps {
   children: ReactNode;
   theme: ThemeName | Theme;
   mode?: "light" | "dark";
+  className?: string;
 }
 
-export function ThemeScope({ children, theme, mode = "light" }: ThemeScopeProps) {
-  return <ThemeProvider theme={theme} mode={mode}>{children}</ThemeProvider>;
+export function ThemeScope({
+  children,
+  theme,
+  mode = "light",
+  className,
+}: ThemeScopeProps) {
+  return (
+    <ThemeProvider theme={theme} mode={mode} className={className}>
+      {children}
+    </ThemeProvider>
+  );
 }

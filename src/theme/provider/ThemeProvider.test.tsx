@@ -83,4 +83,17 @@ describe("theme rendering", () => {
       matchMedia.mockRestore();
     }
   });
+
+  it("forwards optional className to ThemeProvider and ThemeScope wrappers", () => {
+    const { container } = render(
+      <ThemeProvider theme="editorial" mode="light" className="outer-shell">
+        <ThemeScope theme="retroterminal" mode="dark" className="inner-grid-item">
+          <span>Scoped</span>
+        </ThemeScope>
+      </ThemeProvider>,
+    );
+
+    expect(container.querySelector('[data-dil-theme="editorial"]')).toHaveClass("outer-shell");
+    expect(container.querySelector('[data-dil-theme="retroterminal"]')).toHaveClass("inner-grid-item");
+  });
 });
