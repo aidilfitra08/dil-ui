@@ -16,6 +16,18 @@ const variantClasses: Record<BadgeVariant, string> = {
     bg-[var(--dil-color-surface)]
     text-[var(--dil-color-text)]
   `,
+  success: `
+    bg-[var(--dil-color-success)]
+    text-[color:var(--dil-color-success-foreground,var(--dil-color-text,currentColor))]
+  `,
+  warning: `
+    bg-[var(--dil-color-warning)]
+    text-[color:var(--dil-color-warning-foreground,var(--dil-color-text,currentColor))]
+  `,
+  danger: `
+    bg-[var(--dil-color-danger)]
+    text-[color:var(--dil-color-danger-foreground,var(--dil-color-text,currentColor))]
+  `,
 };
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(

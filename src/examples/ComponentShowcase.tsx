@@ -432,6 +432,7 @@ function ToastExample() {
 }
 
 const themeLabels: Record<ThemeName, string> = {
+  editorial: "Editorial",
   neobrutalism: "Neobrutalism",
   glassmorphism: "Glassmorphism",
   retroterminal: "Retro Terminal",
@@ -854,6 +855,9 @@ function ComponentShowcase() {
               <Badge>Primary</Badge>
               <Badge variant="secondary">Secondary</Badge>
               <Badge variant="outline">Outline</Badge>
+              <Badge variant="success">Success</Badge>
+              <Badge variant="warning">Warning</Badge>
+              <Badge variant="danger">Danger</Badge>
               <Card className="w-44">
                 <img
                   src={`${import.meta.env.BASE_URL}test_image_card.png`}
@@ -1367,6 +1371,9 @@ function ComponentShowcase() {
                   <Badge>Primary</Badge>
                   <Badge variant="secondary">Secondary</Badge>
                   <Badge variant="outline">Outline</Badge>
+                  <Badge variant="success">Success</Badge>
+                  <Badge variant="warning">Warning</Badge>
+                  <Badge variant="danger">Danger</Badge>
                   <Card className="w-44">
                     <img
                       src={`${import.meta.env.BASE_URL}test_image_card.png`}
