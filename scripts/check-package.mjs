@@ -16,4 +16,31 @@ assert.match(styles, /:where\(\.dil-ui-scope,/);
 assert.doesNotMatch(styles, /--tw-/, "Package CSS must use private Tailwind properties");
 
 assert.ok(statSync(new URL("../dist/index.d.ts", import.meta.url)).isFile());
-console.log("Verified dil-ui ESM, CommonJS, CSS and declaration entry points.");
+
+const llmsDoc = readFileSync(new URL("../llms.txt", import.meta.url), "utf8");
+for (const symbol of [
+  "ThemeProvider",
+  "ThemeScope",
+  "themeRegistry",
+  "useTheme",
+  "Alert",
+  "Badge",
+  "Button",
+  "IconButton",
+  "Card",
+  "MediaCarousel",
+  "Dialog",
+  "Popover",
+  "Tooltip",
+  "Accordion",
+  "Terminal",
+  "Typewriter",
+  "NeoNavbar",
+  "editorial",
+  "neobrutalism",
+  "glassmorphism",
+  "retroterminal",
+]) {
+  assert.ok(llmsDoc.includes(symbol), `llms.txt must document ${symbol}`);
+}
+console.log("Verified dil-ui ESM, CommonJS, CSS, declarations, and llms.txt.");

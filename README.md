@@ -2,6 +2,8 @@
 
 A React component library built with TypeScript. Components are exported from the `dil-ui` package and grouped below by their source folder for easy browsing.
 
+> **Using an AI coding agent?** Point it to `node_modules/dil-ui/llms.txt` (also exported as `dil-ui/llms.txt`) for the concise component, prop, preset, and `--dil-*` token reference.
+
 ## Contents
 
 - [Installation](#installation)
