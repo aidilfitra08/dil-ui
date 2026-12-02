@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0
+
+First 1.0 release, building on the components, accessibility improvements, and four built-in theme presets available in 0.3.0.
+
+- **AI-readable package reference:** Ship `llms.txt` in the npm package and expose it as `dil-ui/llms.txt`, with setup guidance and a concise reference for components, props, presets, and `--dil-*` tokens. Document its use with AI coding agents in the README.
+- **Theme wrapper customization:** Add optional `className` support to `ThemeProvider` and `ThemeScope`, forwarding classes to the theme wrapper for consumer layout and styling, with regression tests.
+- **NeoNavbar drawer layout fix:** Fully hide the closed mobile drawer instead of translating it off-screen, removing it from layout while preserving the open drawer behavior and accessibility state, with regression assertions.
+- **Package reference checks:** Extend prepack validation to check that `llms.txt` documents key components, theme APIs, and all four built-in presets alongside the existing distribution entry-point checks.
+
 ## 0.3.0
 
 - **Semantic `Badge` status variants:** Add `success`, `warning`, and `danger` variants consuming `--dil-color-{tone}` and `--dil-color-{tone}-foreground` tokens, with automated WCAG AA (>= 4.5:1) contrast tests across all built-in presets in light and dark modes.
