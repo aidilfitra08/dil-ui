@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { Alert, Button, ChartContainer, ThemeProvider } from "dil-ui";
+import { Alert, Button, ChartContainer, MediaCarousel, ThemeProvider } from "dil-ui";
 
 const require = createRequire(import.meta.url);
 const commonJS = require("dil-ui");
 
-for (const [name, esmExport] of Object.entries({ Alert, Button, ChartContainer, ThemeProvider })) {
+for (const [name, esmExport] of Object.entries({ Alert, Button, ChartContainer, MediaCarousel, ThemeProvider })) {
   assert.ok(esmExport, `Missing ESM export: ${name}`);
   assert.ok(commonJS[name], `Missing CommonJS export: ${name}`);
 }
