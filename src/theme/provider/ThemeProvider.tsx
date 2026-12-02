@@ -6,10 +6,11 @@ import type { Theme, ThemeMode } from "../types/theme";
 import { themeRegistry, type ThemeName } from "../presets";
 import { getThemeStyles } from "../utils/getThemeStyles";
 
-interface ThemeProviderProps {
+export interface ThemeProviderProps {
   children: ReactNode;
   theme?: ThemeName | Theme;
   mode?: ThemeMode;
+  className?: string;
 }
 
 const darkPreference = "(prefers-color-scheme: dark)";
@@ -31,6 +32,7 @@ export function ThemeProvider({
   children,
   theme = "neobrutalism",
   mode = "system",
+  className,
 }: ThemeProviderProps) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   const [selection, setSelection] = useState({ prop: mode, current: mode });
@@ -60,6 +62,7 @@ export function ThemeProvider({
       <ThemeHostContext.Provider value={host}>
         <div
           ref={setHost}
+          className={className}
           data-dil-theme={resolvedTheme.name}
           data-dil-mode={resolvedMode}
           style={style}

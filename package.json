@@ -21,10 +21,12 @@
       "import": "./dist/index.js",
       "require": "./dist/index.umd.cjs"
     },
-    "./styles.css": "./dist/index.css"
+    "./styles.css": "./dist/index.css",
+    "./llms.txt": "./llms.txt"
   },
   "files": [
-    "dist"
+    "dist",
+    "llms.txt"
   ],
   "peerDependencies": {
     "react": "^19.2.5",
