@@ -61,7 +61,8 @@ Component names below reflect the library's exported components; compound compon
 ### Data display
 
 - **Avatar** — Represents a person or entity.
-- **Badge** — Displays a compact status or label.
+- **Badge** — Displays a compact status or label (`primary`, `secondary`, `outline`, `success`, `warning`, `danger`).
+- **MediaCarousel** — Keyboard- and touch-accessible media carousel with `ArrowLeft`/`ArrowRight`/`Home`/`End` navigation, optional counter, captions, and custom `renderSlide` support.
 - **Card** — Groups related content in a surface.
 - **ChartContainer, ChartTooltip, ChartLegend** — Theme-aware responsive chart composition built on Recharts. See [chart usage](./docs/charts.md).
 - **List, ListItem** — Semantic ordered or unordered lists and their items.
@@ -119,7 +120,7 @@ Component names below reflect the library's exported components; compound compon
 
 ## Themes
 
-Use a built-in theme (`neobrutalism`, `glassmorphism`, or `retroterminal`) with `ThemeProvider`, or pass a custom `Theme` object. To create a preset based on an existing one, copy its tokens and override the values you need:
+Use a built-in theme (`editorial`, `neobrutalism`, `glassmorphism`, or `retroterminal`) with `ThemeProvider`, or pass a custom `Theme` object. To create a preset based on an existing one, copy its tokens and override the values you need:
 
 ```tsx
 import { ThemeProvider, themeRegistry, type Theme } from "dil-ui";

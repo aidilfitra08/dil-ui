@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- **Semantic `Badge` status variants:** Add `success`, `warning`, and `danger` variants consuming `--dil-color-{tone}` and `--dil-color-{tone}-foreground` tokens, with automated WCAG AA (>= 4.5:1) contrast tests across all built-in presets in light and dark modes.
+- **Neutral `editorial` built-in preset:** Add the Swiss/editorial `editorial` theme (`editorialTheme`) alongside `neobrutalism`, `glassmorphism`, and `retroterminal`, complete with warm alabaster/charcoal surfaces, hairline borders, serif headings, and WCAG AA token pairs.
+- **Accessible `MediaCarousel` primitive:** Add a keyboard- and touch-accessible `MediaCarousel` component (`ArrowLeft`/`ArrowRight`/`Home`/`End`, `loop`, uncontrolled/controlled index, optional counter & captions, polite live announcer, and custom `renderSlide` support), and export `ChevronRight` cleanly.
+
 ## 0.2.0
 
 First production-verified 0.2 release combining all `0.2.0-rc.1` and `0.2.0-rc.2` improvements:

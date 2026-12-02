@@ -165,6 +165,7 @@ export default function PortfolioPatternsExample() {
           <label>
             Theme preset{" "}
             <select value={theme} onChange={(event) => setTheme(event.target.value as ThemeName)}>
+              <option value="editorial">Editorial</option>
               <option value="neobrutalism">Neobrutalism</option>
               <option value="glassmorphism">Glassmorphism</option>
               <option value="retroterminal">Retro Terminal</option>

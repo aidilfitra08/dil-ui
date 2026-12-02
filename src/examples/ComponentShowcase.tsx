@@ -4,6 +4,7 @@ import { Button } from "../components/actions/Button";
 import { IconButton } from "../components/actions/IconButton";
 import { Avatar } from "../components/data-display/Avatar";
 import { Badge } from "../components/data-display/Badge";
+import { MediaCarousel } from "../components/data-display/MediaCarousel";
 import { Card } from "../components/data-display/Card";
 import {
   Area,
@@ -432,6 +433,7 @@ function ToastExample() {
 }
 
 const themeLabels: Record<ThemeName, string> = {
+  editorial: "Editorial",
   neobrutalism: "Neobrutalism",
   glassmorphism: "Glassmorphism",
   retroterminal: "Retro Terminal",
@@ -854,6 +856,9 @@ function ComponentShowcase() {
               <Badge>Primary</Badge>
               <Badge variant="secondary">Secondary</Badge>
               <Badge variant="outline">Outline</Badge>
+              <Badge variant="success">Success</Badge>
+              <Badge variant="warning">Warning</Badge>
+              <Badge variant="danger">Danger</Badge>
               <Card className="w-44">
                 <img
                   src={`${import.meta.env.BASE_URL}test_image_card.png`}
@@ -863,6 +868,23 @@ function ComponentShowcase() {
                 <h3 className="text-lg font-semibold">Card Title</h3>
                 Card preview
               </Card>
+              <MediaCarousel
+                className="w-full max-w-sm"
+                label="Showcase gallery"
+                showCounter
+                items={[
+                  {
+                    src: `${import.meta.env.BASE_URL}test_image_card.png`,
+                    alt: "Showcase preview slide 1",
+                    caption: "Slide 1 — MediaCarousel with keyboard & touch support",
+                  },
+                  {
+                    src: `${import.meta.env.BASE_URL}test_img.png`,
+                    alt: "Showcase preview slide 2",
+                    caption: "Slide 2 — Theme-aware controls and indicators",
+                  },
+                ]}
+              />
               <CustomTablePreview
                 data={pagedTableData}
                 page={tablePage}
@@ -1367,6 +1389,9 @@ function ComponentShowcase() {
                   <Badge>Primary</Badge>
                   <Badge variant="secondary">Secondary</Badge>
                   <Badge variant="outline">Outline</Badge>
+                  <Badge variant="success">Success</Badge>
+                  <Badge variant="warning">Warning</Badge>
+                  <Badge variant="danger">Danger</Badge>
                   <Card className="w-44">
                     <img
                       src={`${import.meta.env.BASE_URL}test_image_card.png`}
@@ -1376,6 +1401,23 @@ function ComponentShowcase() {
                     <h3 className="text-lg font-semibold">Card Title</h3>
                     Card preview
                   </Card>
+                  <MediaCarousel
+                    className="w-full max-w-sm"
+                    label="Showcase gallery"
+                    showCounter
+                    items={[
+                      {
+                        src: `${import.meta.env.BASE_URL}test_image_card.png`,
+                        alt: "Showcase preview slide 1",
+                        caption: "Slide 1 — MediaCarousel with keyboard & touch support",
+                      },
+                      {
+                        src: `${import.meta.env.BASE_URL}test_img.png`,
+                        alt: "Showcase preview slide 2",
+                        caption: "Slide 2 — Theme-aware controls and indicators",
+                      },
+                    ]}
+                  />
 
                   <CustomTablePreview
                     data={pagedTableData}
