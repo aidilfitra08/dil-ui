@@ -2,7 +2,7 @@
 
 A React component library built with TypeScript. Components are exported from the `dil-ui` package and grouped below by their source folder for easy browsing.
 
-> **Live Showcase & Docs:** [dil-ui-showcase.vercel.app](https://dil-ui-showcase.vercel.app/) ([CSS isolation demo](https://dil-ui-showcase.vercel.app/isolation) · [Roadmap](docs/roadmap.md))
+> **Live Showcase & Docs:** [dil-ui-showcase.vercel.app](https://dil-ui-showcase.vercel.app/) ([Component API Explorer](https://dil-ui-showcase.vercel.app/components) · [CSS isolation demo](https://dil-ui-showcase.vercel.app/isolation) · [Roadmap](docs/roadmap.md))
 >
 > **Using an AI coding agent?** Point it to `node_modules/dil-ui/llms.txt` (also exported as `dil-ui/llms.txt` and served live at [dil-ui-showcase.vercel.app/llms.txt](https://dil-ui-showcase.vercel.app/llms.txt)) for the concise component, prop, preset, and `--dil-*` token reference.
 

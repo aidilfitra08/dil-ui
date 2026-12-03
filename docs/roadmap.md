@@ -9,13 +9,14 @@
 | **`v0.2.0`** | **Shipped** | Packaged ESM/CJS/types, component-scoped CSS (`:where(.dil-ui-scope)` + private Tailwind properties), WCAG AA (≥ 4.5:1) `--dil-color-*-text` & foreground tokens, SSR theme tokens, `Alert`, and fixed `Typewriter` intrinsic `ch` width. |
 | **`v0.3.0`** | **Shipped** | Semantic `Badge` status variants (`success`, `warning`, `danger`) with automated ≥ 4.5:1 contrast tests, neutral Swiss `editorial` built-in preset, and keyboard-/touch-accessible `MediaCarousel` primitive. |
 | **`v1.0.0`** | **Shipped (`latest`)** | Frozen public React 19 API, AI-readable `llms.txt` (`dil-ui/llms.txt`, verified in `prepack`), `ThemeProvider` / `ThemeScope` `className` forwarding, `NeoNavbar` closed-drawer overflow fix, and live second-consumer verification in Astro 5 (`dil-ui-showcase`). |
-| **`v1.x` Next** | **Active Backlog** | Optional reusable formatted-text/rich-text primitive, additional domain-neutral presets, decorative surface helpers, and per-component API docs & copyable TSX snippets in `dil-ui-showcase`. |
+| **`v1.x` Next** | **Active Backlog** | Optional reusable formatted-text/rich-text primitive, additional domain-neutral presets, and decorative surface helpers (`dil-ui-showcase` per-component API explorer shipped on `feat/component-api-docs`). |
 
 ## Live Showcase & Companion Docs (`dil-ui-showcase`)
 
 The standalone **Astro 5 + React 19** documentation and interactive showcase app consumes published `dil-ui@1.0.0` directly from npm:
 
 - **Live Showcase:** [dil-ui-showcase.vercel.app](https://dil-ui-showcase.vercel.app/)
+- **Component API Explorer & Playgrounds:** [dil-ui-showcase.vercel.app/components](https://dil-ui-showcase.vercel.app/components)
 - **AI Agent API Reference (`llms.txt`):** [dil-ui-showcase.vercel.app/llms.txt](https://dil-ui-showcase.vercel.app/llms.txt)
 - **Host CSS Isolation Proof:** [dil-ui-showcase.vercel.app/isolation](https://dil-ui-showcase.vercel.app/isolation)
 - **Repository:** [github.com/aidilfitra08/dil-ui-showcase](https://github.com/aidilfitra08/dil-ui-showcase)
@@ -40,4 +41,4 @@ The standalone **Astro 5 + React 19** documentation and interactive showcase app
 - **Reusable Safe Rich-Text / Formatted-Text Input (optional):** Evaluate a generic, zero-HTML formatted-text input & renderer once consumer requirements solidify.
 - **Additional Built-in Presets:** Consider adding further domain-neutral presets (all must pass automated ≥ 4.5:1 contrast tests in light & dark).
 - **Decorative Surface Helpers:** Explore reduced-motion-safe retro/editorial page surface primitives beyond `PatternBackground`.
-- **Showcase API Explorer (`dil-ui-showcase`):** Expand the Astro showcase with per-component prop tables and copyable TSX snippets.
+- ~~**Showcase API Explorer (`dil-ui-showcase`):**~~ *(Completed on `dil-ui-showcase` branch `feat/component-api-docs` `f7c48ec` / `91c5f04`)* — Added `/components` searchable directory and 20 `/components/[slug]` static API reference pages with interactive prop controls, live copyable TSX snippets, typed `Table` prop references, and persisted theme switching.
