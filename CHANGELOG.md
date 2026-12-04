@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+Additive minor release introducing two new WCAG AA built-in theme presets, a reduced-motion-safe decorative surface primitive, a server-safe rich-text subpath export, and an `Avatar` typography sizing fix.
+
+- **Two new built-in theme presets (`minimal`, `nordic`):**
+  - Add `minimalTheme` (`minimal`) — crisp monochrome SaaS / developer-tooling palette with hairline borders and high-contrast charcoal/white ink.
+  - Add `nordicTheme` (`nordic`) — calm Scandinavian forest & stone palette with spruce primary, warm clay secondary, and gentle rounded geometry.
+  - Both presets pass automated ≥ 4.5:1 WCAG AA contrast tests across every filled foreground and surface-safe `--dil-color-*-text` token in light and dark modes (6 built-in presets total).
+- **Decorative surface primitive (`SurfaceOverlay`):** Add a non-interactive, reduced-motion-safe `SurfaceOverlay` component (`variant`: `"scanlines" | "corners" | "vignette"`, customizable `tone`, `opacity`, `cornerSize`, `cornerThickness`, `cornerInset`, `animated`) consuming `--dil-*` tokens directly.
+- **Zero-React server-safe subpath (`dil-ui/rich-text`):** Emit `dist/rich-text.{js,cjs,d.ts}` with zero React imports so Next.js Server Components and Route Handlers can import `sanitizeSafeUrl`, `parseRichTextInline`, `parseRichTextBlocks`, `extractRichTextLinks`, `validateRichText`, and `stripRichTextSyntax` without touching `React.createContext`. Verified automatically in `scripts/check-package.mjs`.
+- **`Avatar` Tailwind v4 sizing fix:** Update `Avatar` fallback font classes from `text-[var(--dil-font-*)]` to `text-(length:--dil-font-*)` so initials scale accurately across `xs`–`2xl`.
+
 ## 1.1.0
 
 Additive minor release introducing zero-HTML safe formatted-text primitives and hardening all eight `data-entry` picker components.
