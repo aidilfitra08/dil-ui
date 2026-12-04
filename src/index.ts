@@ -13,4 +13,6 @@ export * from "./theme";
 
 export * from "./hooks/useTheme";
 
+export * from "./lib/richText";
+
 import "./index.css";

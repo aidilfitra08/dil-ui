@@ -3,6 +3,7 @@ export * from "./Input";
 export * from "./FileInput";
 export * from "./Label";
 export * from "./Radio";
+export * from "./RichTextEditor";
 export * from "./Select";
 export * from "./Switch";
 export * from "./Slider";
