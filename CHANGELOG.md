@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+Additive minor release introducing zero-HTML safe formatted-text primitives and hardening all eight `data-entry` picker components.
+
+- **Safe formatted-text suite (`RichText`, `RichTextEditor`, & utilities):**
+  - Export pure, zero-HTML parser, URL allowlist sanitizer, validator, and plain-text stripper utilities (`DEFAULT_ALLOWED_PROTOCOLS`, `sanitizeSafeUrl`, `parseRichTextInline`, `parseRichTextBlocks`, `extractRichTextLinks`, `validateRichText`, `stripRichTextSyntax`).
+  - Add `<RichText />` (`data-display`), a hook-free SSR-safe React AST renderer supporting `**bold**`, `*italic*`, `` `code` ``, allowlisted `[label](url)` links, paragraphs, and bullet/ordered lists styled strictly with `--dil-*` tokens.
+  - Add `<RichTextEditor />` (`forms`), an accessible controlled/uncontrolled editor with inline SVG toolbar icons (zero external dependencies), keyboard shortcuts (`Ctrl/Cmd+B/I/E/K`), Write/Preview toggle, optional `allowLists` and `maxLength` counter, and real-time unsafe-URL `Alert` warnings.
+- **Data-entry picker hardening & accessibility (`Combobox`, `MultiSelect`, `DatePicker`, `DateRangePicker`, `DateTimePicker`, `MonthPicker`, `TimePicker`, `TimeRangePicker`):**
+  - Fix local-date serialization in `CalendarPanel` and `DateRangePicker` (replacing UTC `toISOString()` off-by-one shifts) and expand the calendar grid from 35 to 42 days so 6-week months render completely.
+  - Upgrade `Combobox` with `role="combobox"`, `aria-autocomplete="list"`, `aria-controls`, `ArrowDown`/`ArrowUp`/`Enter`/`Escape` keyboard navigation, and `onChange` emission on option selection.
+  - Ensure `DateTimePicker` always emits valid `YYYY-MM-DDTHH:mm` values regardless of whether date or time is chosen first, prevent React controlled/uncontrolled warnings across date/month/time pickers, fix Tailwind v4 `text-(length:--dil-font-md)` typography sizing, use surface-safe `--dil-color-muted-text` placeholders, and restore visible keyboard focus rings across all triggers.
+
 ## 1.0.0
 
 First 1.0 release, building on the components, accessibility improvements, and four built-in theme presets available in 0.3.0.

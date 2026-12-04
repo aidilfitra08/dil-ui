@@ -65,6 +65,7 @@ Component names below reflect the library's exported components; compound compon
 - **Avatar** — Represents a person or entity.
 - **Badge** — Displays a compact status or label (`primary`, `secondary`, `outline`, `success`, `warning`, `danger`).
 - **MediaCarousel** — Keyboard- and touch-accessible media carousel with `ArrowLeft`/`ArrowRight`/`Home`/`End` navigation, optional counter, captions, and custom `renderSlide` support.
+- **RichText** — Injection-safe, zero-HTML formatted-text AST renderer (`**bold**`, `*italic*`, `` `code` ``, allowlisted links, and lists) paired with pure parser/validator utilities (`parseRichTextBlocks`, `parseRichTextInline`, `sanitizeSafeUrl`, `validateRichText`, `stripRichTextSyntax`).
 - **Card** — Groups related content in a surface.
 - **ChartContainer, ChartTooltip, ChartLegend** — Theme-aware responsive chart composition built on Recharts. See [chart usage](./docs/charts.md).
 - **List, ListItem** — Semantic ordered or unordered lists and their items.
@@ -98,6 +99,7 @@ Component names below reflect the library's exported components; compound compon
 - **Checkbox, Radio, Switch** — Boolean and single-choice controls.
 - **FileInput** — File selection control.
 - **Input, TextArea** — Single- and multi-line text fields.
+- **RichTextEditor** — Accessible zero-HTML formatted-text editor with formatting toolbar, keyboard shortcuts (`Ctrl/Cmd+B/I/E/K`), Write/Preview toggle, character limit support, and live unsafe-URL alerts.
 - **Label** — Form control label.
 - **Select** — Option selection control.
 - **Slider** — Selects a value within a range.
