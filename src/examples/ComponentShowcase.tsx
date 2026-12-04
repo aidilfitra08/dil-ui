@@ -434,6 +434,8 @@ function ToastExample() {
 
 const themeLabels: Record<ThemeName, string> = {
   editorial: "Editorial",
+  minimal: "Minimal",
+  nordic: "Nordic",
   neobrutalism: "Neobrutalism",
   glassmorphism: "Glassmorphism",
   retroterminal: "Retro Terminal",
