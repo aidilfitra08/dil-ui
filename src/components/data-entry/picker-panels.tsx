@@ -1,27 +1,13 @@
 import { useMemo, useState } from "react";
 import { cn } from "../../lib/utils";
+import {
+  formatLocalDateKey,
+  getMonthCalendarDays,
+  parseLocalDateKey,
+  pickerButtonClass,
+} from "./picker-utils";
 
 const weekdays = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
-
-function dateKey(date: Date) {
-  return date.toISOString().slice(0, 10);
-}
-
-function monthDays(month: Date) {
-  const first = new Date(month.getFullYear(), month.getMonth(), 1);
-  return Array.from(
-    { length: 35 },
-    (_, index) =>
-      new Date(
-        month.getFullYear(),
-        month.getMonth(),
-        index - first.getDay() + 1,
-      ),
-  );
-}
-
-const pickerButtonClass =
-  "rounded-(--dil-radius-sm) border border-transparent px-2 py-1 text-(--dil-color-text) transition-colors motion-reduce:transition-none hover:border-(--dil-color-border) hover:bg-(--dil-color-secondary) hover:text-(--dil-color-secondary-foreground) focus-visible:outline-2 focus-visible:outline-(--dil-color-text) cursor-pointer";
 
 export function YearPanel({
   value,
@@ -80,12 +66,12 @@ export function CalendarPanel({
   value?: string;
   onChange: (value: string) => void;
 }) {
-  const initialMonth = value ? new Date(`${value}T00:00:00`) : new Date();
+  const initialMonth = parseLocalDateKey(value) ?? new Date();
   const [month, setMonth] = useState(
     new Date(initialMonth.getFullYear(), initialMonth.getMonth(), 1),
   );
   const [view, setView] = useState<"date" | "month" | "year">("date");
-  const days = useMemo(() => monthDays(month), [month]);
+  const days = useMemo(() => getMonthCalendarDays(month), [month]);
 
   if (view === "year") {
     return (
@@ -103,8 +89,8 @@ export function CalendarPanel({
     return (
       <MonthPanel
         value={`${month.getFullYear()}-${String(month.getMonth() + 1).padStart(2, "0")}`}
-        onChange={(value) => {
-          const [year, selectedMonth] = value.split("-").map(Number);
+        onChange={(selectedValue) => {
+          const [year, selectedMonth] = selectedValue.split("-").map(Number);
           setMonth(new Date(year, selectedMonth - 1, 1));
           setView("date");
         }}
@@ -156,17 +142,17 @@ export function CalendarPanel({
           Next
         </button>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-xs">
+      <div className="grid grid-cols-7 gap-1 text-center text-(length:--dil-font-xs)">
         {weekdays.map((day) => (
           <span
             key={day}
-            className="py-1 font-semibold text-(--dil-color-muted)"
+            className="py-1 font-semibold text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]"
           >
             {day}
           </span>
         ))}
         {days.map((day) => {
-          const key = dateKey(day);
+          const key = formatLocalDateKey(day);
           const currentMonth = day.getMonth() === month.getMonth();
           return (
             <button
@@ -175,7 +161,8 @@ export function CalendarPanel({
               aria-pressed={key === value}
               className={cn(
                 "aspect-square rounded-(--dil-radius-sm) border border-transparent text-(--dil-color-text) transition-colors motion-reduce:transition-none hover:border-(--dil-color-border) hover:bg-(--dil-color-secondary) hover:text-(--dil-color-secondary-foreground) focus-visible:outline-2 focus-visible:outline-(--dil-color-text) cursor-pointer",
-                !currentMonth && "text-(--dil-color-muted) opacity-60",
+                !currentMonth &&
+                  "text-[color:var(--dil-color-muted-text,var(--dil-color-muted))] opacity-60",
                 key === value &&
                   "border-(--dil-color-border) bg-(--dil-color-primary) text-(--dil-color-primary-foreground) hover:bg-(--dil-color-primary) hover:text-(--dil-color-primary-foreground)",
               )}
@@ -197,7 +184,7 @@ export function MonthPanel({
   value?: string;
   onChange: (value: string) => void;
 }) {
-  const selected = value ? new Date(`${value}-01T00:00:00`) : new Date();
+  const selected = parseLocalDateKey(value ? `${value}-01` : undefined) ?? new Date();
   const [year, setYear] = useState(selected.getFullYear());
   const [view, setView] = useState<"month" | "year">("month");
 
@@ -218,7 +205,7 @@ export function MonthPanel({
       <div className="mb-3 flex items-center justify-between gap-2">
         <button
           type="button"
-          className="rounded-(--dil-radius-sm) border border-transparent px-2 py-1 text-(--dil-color-text) hover:border-(--dil-color-border) hover:bg-(--dil-color-secondary) hover:text-(--dil-color-secondary-foreground) focus-visible:outline-2 focus-visible:outline-(--dil-color-text)"
+          className={pickerButtonClass}
           onClick={() => setYear((current) => current - 1)}
         >
           Previous
@@ -232,7 +219,7 @@ export function MonthPanel({
         </button>
         <button
           type="button"
-          className="rounded-(--dil-radius-sm) border border-transparent px-2 py-1 text-(--dil-color-text) hover:border-(--dil-color-border) hover:bg-(--dil-color-secondary) hover:text-(--dil-color-secondary-foreground) focus-visible:outline-2 focus-visible:outline-(--dil-color-text)"
+          className={pickerButtonClass}
           onClick={() => setYear((current) => current + 1)}
         >
           Next
@@ -288,7 +275,7 @@ export function TimePanel({
   return (
     <div className="grid w-[min(16rem,calc(100vw-2rem))] grid-cols-2 gap-2 text-(--dil-color-text)">
       <div>
-        <div className="mb-1 text-center text-xs font-semibold text-(--dil-color-muted)">
+        <div className="mb-1 text-center text-xs font-semibold text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]">
           Hour
         </div>
         <div
@@ -313,7 +300,7 @@ export function TimePanel({
         </div>
       </div>
       <div>
-        <div className="mb-1 text-center text-xs font-semibold text-(--dil-color-muted)">
+        <div className="mb-1 text-center text-xs font-semibold text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]">
           Minute
         </div>
         <div

@@ -27,6 +27,6 @@ The standalone **Astro 5 + React 19** documentation and interactive showcase app
 
 ## Future Library Backlog
 
-- **Reusable Safe Rich-Text / Formatted-Text Input (optional):** Evaluate a generic, zero-HTML formatted-text input & renderer once consumer requirements solidify.
+- ~~**Reusable Safe Rich-Text / Formatted-Text Suite (`v1.1.0`):**~~ Shipped `RichText`, `RichTextEditor`, and pure zero-HTML utilities (`sanitizeSafeUrl`, `parseRichTextInline`, `parseRichTextBlocks`, `extractRichTextLinks`, `validateRichText`, `stripRichTextSyntax`) alongside hardened WCAG-accessible `data-entry` pickers.
 - **Additional Built-in Presets:** Consider adding further domain-neutral presets (all must pass automated ≥ 4.5:1 contrast tests in light & dark).
 - **Decorative Surface Helpers:** Explore reduced-motion-safe retro/editorial page surface primitives beyond `PatternBackground`.

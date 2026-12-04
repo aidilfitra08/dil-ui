@@ -6,11 +6,25 @@ import { Popover, PopoverContent, PopoverTrigger } from "../../overlay/Popover";
 import { CalendarPanel } from "../picker-panels";
 
 export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
-  ({ allowTextInput = true, className, onClick, onKeyDown, ...props }, ref) => {
+  (
+    {
+      allowTextInput = true,
+      className,
+      value,
+      defaultValue,
+      onChange,
+      onClick,
+      onKeyDown,
+      ...props
+    },
+    ref,
+  ) => {
     const [open, setOpen] = useState(false);
     const [selectedValue, setSelectedValue] = useState(() =>
-      String(props.value ?? props.defaultValue ?? ""),
+      String(value ?? defaultValue ?? ""),
     );
+    const currentValue = value !== undefined ? String(value) : selectedValue;
+
     const classes = cn(
       "h-10",
       "w-full",
@@ -19,10 +33,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
       "border-[var(--dil-color-border)]",
       "bg-[var(--dil-color-surface)]",
       "px-3",
-      "text-[var(--dil-font-md)]",
+      "text-(length:--dil-font-md)",
       "text-[var(--dil-color-text)]",
-      "outline-none",
       "focus:border-[var(--dil-color-primary)]",
+      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dil-color-text)]",
       "dil-date-input",
       className,
     );
@@ -36,8 +50,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
               type="date"
               className={classes}
               inputMode={allowTextInput ? props.inputMode : "none"}
-              onPointerDown={(event) => event.preventDefault()}
-              value={props.value ?? selectedValue}
+              onPointerDown={(event) => {
+                if (!allowTextInput) event.preventDefault();
+              }}
+              value={currentValue}
               onClick={onClick}
               onKeyDown={(event) => {
                 onKeyDown?.(event);
@@ -45,21 +61,25 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(
               }}
               {...props}
               onChange={(event) => {
-                setSelectedValue(event.target.value);
-                props.onChange?.(event);
+                if (value === undefined) {
+                  setSelectedValue(event.target.value);
+                }
+                onChange?.(event);
               }}
             />
           </div>
         </PopoverTrigger>
         <PopoverContent className="p-3" side="bottom" align="start">
           <CalendarPanel
-            value={String(props.value ?? selectedValue)}
-            onChange={(value) => {
-              setSelectedValue(value);
+            value={currentValue}
+            onChange={(nextDate) => {
+              if (value === undefined) {
+                setSelectedValue(nextDate);
+              }
               const event = {
-                target: { value },
+                target: { value: nextDate },
               } as React.ChangeEvent<HTMLInputElement>;
-              props.onChange?.(event);
+              onChange?.(event);
               setOpen(false);
             }}
           />
