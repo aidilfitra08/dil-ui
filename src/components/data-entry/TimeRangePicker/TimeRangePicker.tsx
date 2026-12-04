@@ -25,6 +25,9 @@ export const TimeRangePicker = forwardRef<HTMLDivElement, TimeRangePickerProps>(
       defaultValue ?? {},
     );
     const selectedValue = value ?? internalValue;
+    const displayValue = selectedValue.start
+      ? `${selectedValue.start} - ${selectedValue.end ?? ""}`
+      : "";
     const updateValue = (nextValue: TimeRangeValue) => {
       if (value === undefined) setInternalValue(nextValue);
       onChange?.(nextValue);
@@ -40,15 +43,18 @@ export const TimeRangePicker = forwardRef<HTMLDivElement, TimeRangePickerProps>(
           <PopoverTrigger asChild>
             <button
               type="button"
-              className="flex h-10 w-full items-center rounded-(--dil-radius-md) border border-(--dil-color-border) bg-(--dil-color-surface) px-3 text-left text-(length:--dil-font-md) text-(--dil-color-text)"
+              aria-expanded={open}
+              className={cn(
+                "flex h-10 w-full cursor-pointer items-center rounded-(--dil-radius-md) border border-(--dil-color-border) bg-(--dil-color-surface) px-3 text-left text-(length:--dil-font-md) text-(--dil-color-text) focus:border-(--dil-color-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dil-color-text)",
+                !displayValue &&
+                  "text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]",
+              )}
             >
-              {selectedValue.start
-                ? `${selectedValue.start} - ${selectedValue.end ?? ""}`
-                : placeholder}
+              {displayValue || placeholder}
             </button>
           </PopoverTrigger>
           <PopoverContent
-            className="w-72 space-y-3 p-3"
+            className="w-72 space-y-3 p-3 text-(--dil-color-text)"
             side="bottom"
             align="start"
           >
@@ -64,7 +70,7 @@ export const TimeRangePicker = forwardRef<HTMLDivElement, TimeRangePickerProps>(
             />
             <button
               type="button"
-              className="w-full border border-(--dil-color-border) px-3 py-2"
+              className="w-full cursor-pointer rounded-(--dil-radius-sm) border border-(--dil-color-border) bg-(--dil-color-primary) px-3 py-2 text-sm font-semibold text-(--dil-color-primary-foreground) transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dil-color-text)"
               onClick={() => setOpen(false)}
             >
               Done

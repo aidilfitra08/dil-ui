@@ -75,7 +75,7 @@ export const MultiSelect = forwardRef<HTMLSelectElement, MultiSelectProps>(
             aria-label="Selected options"
             tabIndex={searchable ? undefined : 0}
             className={cn(
-              "flex min-h-10 w-full flex-wrap items-center gap-1 rounded-(--dil-radius-md) border border-(--dil-color-border) bg-(--dil-color-surface) px-3 py-2 text-left text-(--dil-color-text) outline-none focus-within:border-(--dil-color-primary)",
+              "flex min-h-10 w-full cursor-pointer flex-wrap items-center gap-1 rounded-(--dil-radius-md) border border-(--dil-color-border) bg-(--dil-color-surface) px-3 py-2 text-left text-(--dil-color-text) focus-within:border-(--dil-color-primary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--dil-color-text)",
               className,
             )}
             onClick={() => setOpen(true)}
@@ -95,7 +95,7 @@ export const MultiSelect = forwardRef<HTMLSelectElement, MultiSelectProps>(
                   key={item}
                   type="button"
                   aria-label={`Remove ${item}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-(--dil-color-secondary) px-2 py-0.5 text-sm text-(--dil-color-secondary-foreground) hover:bg-(--dil-color-primary) hover:text-(--dil-color-primary-foreground) focus-visible:outline-2 focus-visible:outline-(--dil-color-primary) cursor-pointer"
+                  className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-(--dil-color-secondary) px-2 py-0.5 text-sm text-(--dil-color-secondary-foreground) hover:bg-(--dil-color-primary) hover:text-(--dil-color-primary-foreground) focus-visible:outline-2 focus-visible:outline-(--dil-color-text)"
                   onClick={(event) => {
                     event.stopPropagation();
                     toggleOption(item);
@@ -106,7 +106,7 @@ export const MultiSelect = forwardRef<HTMLSelectElement, MultiSelectProps>(
                 </button>
               ))
             ) : !searchable ? (
-              <span className="text-sm text-(--dil-color-muted)">
+              <span className="text-sm text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]">
                 {placeholder}
               </span>
             ) : null}
@@ -132,7 +132,7 @@ export const MultiSelect = forwardRef<HTMLSelectElement, MultiSelectProps>(
                   if (event.key === "Escape") setOpen(false);
                 }}
                 onMouseDown={(event) => event.stopPropagation()}
-                className="h-8 min-w-24 flex-1 border-0 bg-transparent px-1 text-sm text-(--dil-color-text) outline-none placeholder:text-(--dil-color-muted)"
+                className="h-8 min-w-24 flex-1 border-0 bg-transparent px-1 text-sm text-(--dil-color-text) outline-none placeholder:text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]"
               />
             )}
             {!searchable && selected.length === 0 && (
@@ -161,7 +161,9 @@ export const MultiSelect = forwardRef<HTMLSelectElement, MultiSelectProps>(
                 );
               })
             ) : (
-              <div className="px-3 py-2 text-sm opacity-70">No results</div>
+              <div className="px-3 py-2 text-sm text-[color:var(--dil-color-muted-text,var(--dil-color-muted))]">
+                No results
+              </div>
             )}
             {children}
           </div>
