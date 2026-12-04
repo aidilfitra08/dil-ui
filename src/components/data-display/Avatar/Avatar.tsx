@@ -4,12 +4,12 @@ import type { AvatarProps, AvatarSize } from "./Avatar.types";
 import { cn } from "../../../lib/utils";
 
 const sizeClasses: Record<AvatarSize, string> = {
-  xs: "size-7 text-[var(--dil-font-xs)]",
-  sm: "size-8 text-[var(--dil-font-sm)]",
-  md: "size-10 text-[var(--dil-font-md)]",
-  lg: "size-12 text-[var(--dil-font-lg)]",
-  xl: "size-14 text-[var(--dil-font-xl)]",
-  "2xl": "size-16 text-[var(--dil-font-2xl)]",
+  xs: "size-7 text-(length:--dil-font-xs)",
+  sm: "size-8 text-(length:--dil-font-sm)",
+  md: "size-10 text-(length:--dil-font-md)",
+  lg: "size-12 text-(length:--dil-font-lg)",
+  xl: "size-14 text-(length:--dil-font-xl)",
+  "2xl": "size-16 text-(length:--dil-font-2xl)",
 };
 
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(

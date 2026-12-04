@@ -119,12 +119,13 @@ Component names below reflect the library's exported components; compound compon
 
 - **LoadingBar** — Linear loading indicator.
 - **NeoNavbar, NeoSidebar** — Navigation layouts with a neobrutalist style.
-- **PatternBackground** — Decorative patterned background.
+- **PatternBackground** — Decorative dot or grid patterned background.
+- **SurfaceOverlay** — Reduced-motion-safe decorative surface overlay (`scanlines`, `corners`, `vignette`) driven by active `--dil-*` theme tokens.
 - **Timeline, TimelineItem** — Events or steps arranged along a timeline.
 
 ## Themes
 
-Use a built-in theme (`editorial`, `neobrutalism`, `glassmorphism`, or `retroterminal`) with `ThemeProvider`, or pass a custom `Theme` object. To create a preset based on an existing one, copy its tokens and override the values you need:
+Use a built-in theme (`editorial`, `minimal`, `nordic`, `neobrutalism`, `glassmorphism`, or `retroterminal`) with `ThemeProvider`, or pass a custom `Theme` object. To create a preset based on an existing one, copy its tokens and override the values you need:
 
 ```tsx
 import { ThemeProvider, themeRegistry, type Theme } from "dil-ui";

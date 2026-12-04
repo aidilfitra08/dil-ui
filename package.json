@@ -1,10 +1,10 @@
 {
   "name": "dil-ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-subpaths.mjs",
     "prepack": "npm run build && node scripts/check-package.mjs",
     "lint": "eslint .",
     "test": "vitest run",
@@ -20,6 +20,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.umd.cjs"
+    },
+    "./rich-text": {
+      "types": "./dist/rich-text.d.ts",
+      "import": "./dist/rich-text.js",
+      "require": "./dist/rich-text.cjs"
     },
     "./styles.css": "./dist/index.css",
     "./llms.txt": "./llms.txt"

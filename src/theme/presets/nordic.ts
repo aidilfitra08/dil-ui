@@ -1,0 +1,195 @@
+import type { Theme } from "../types/theme";
+
+/**
+ * Calm Scandinavian forest & stone preset: soft stone-mist surfaces, deep
+ * spruce primary, warm Nordic clay secondary, and softly rounded geometry.
+ */
+export const nordicTheme: Theme = {
+  name: "nordic",
+  light: {
+    colors: {
+      primary: "#1B5E4A",
+      secondary: "#9A4A2E",
+      background: "#F4F6F4",
+      surface: "#FFFFFF",
+      surfaceSubtle: "#E9EEE9",
+      text: "#1B2620",
+      border: "rgba(27, 38, 32, 0.16)",
+      success: "#166534",
+      warning: "#A16207",
+      danger: "#B91C1C",
+      muted: "#4B5952",
+      info: "#155E75",
+      paper: "#FFFFFF",
+      ink: "#121A16",
+      terminal: "#1B5E4A",
+      overlay: "rgba(244, 246, 244, 0.92)",
+    },
+    foregrounds: {
+      primary: "#FFFFFF",
+      secondary: "#FFFFFF",
+      success: "#FFFFFF",
+      warning: "#FFFFFF",
+      danger: "#FFFFFF",
+      info: "#FFFFFF",
+      muted: "#FFFFFF",
+    },
+    textColors: {
+      primary: "#14533F",
+      secondary: "#9A3D22",
+      success: "#166534",
+      warning: "#854D0E",
+      danger: "#B91C1C",
+      info: "#155E75",
+      muted: "#4B5952",
+    },
+    spacing: {
+      xs: "4px",
+      sm: "8px",
+      md: "16px",
+      lg: "24px",
+      xl: "32px",
+      "2xl": "48px",
+    },
+    radius: {
+      xs: "4px",
+      sm: "6px",
+      md: "10px",
+      lg: "14px",
+      xl: "18px",
+      "2xl": "24px",
+    },
+    shadows: {
+      xs: "0 1px 2px rgba(27, 38, 32, 0.05)",
+      sm: "0 2px 5px rgba(27, 38, 32, 0.07)",
+      md: "0 6px 14px rgba(27, 38, 32, 0.08)",
+      lg: "0 12px 26px rgba(27, 38, 32, 0.1)",
+      xl: "0 18px 36px rgba(27, 38, 32, 0.12)",
+      "2xl": "0 24px 48px rgba(27, 38, 32, 0.14)",
+    },
+    typography: {
+      fontFamily:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      headingFontFamily:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      monoFontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+      fontSizes: {
+        xs: "12px",
+        sm: "14px",
+        md: "16px",
+        lg: "18px",
+        xl: "20px",
+        "2xl": "24px",
+      },
+      fontWeights: {
+        regular: "400",
+        medium: "500",
+        semibold: "600",
+        bold: "700",
+      },
+    },
+    effects: {
+      scanline: "transparent",
+      grid: "rgba(27, 94, 74, 0.06)",
+      glow: "rgba(27, 94, 74, 0.18)",
+      paperTexture: "none",
+      backdropBlur: "none",
+      pageBackground:
+        "radial-gradient(circle at 12% 0%, rgba(27, 94, 74, 0.07), transparent 45%)",
+    },
+  },
+  dark: {
+    colors: {
+      primary: "#6EE7B7",
+      secondary: "#FDBA74",
+      background: "#0F1714",
+      surface: "#17221E",
+      surfaceSubtle: "#1F2E28",
+      text: "#EDF3F0",
+      border: "rgba(237, 243, 240, 0.18)",
+      success: "#86EFAC",
+      warning: "#FDE047",
+      danger: "#FCA5A5",
+      muted: "#9FB3A9",
+      info: "#67E8F9",
+      paper: "#17221E",
+      ink: "#080D0B",
+      terminal: "#6EE7B7",
+      overlay: "rgba(15, 23, 20, 0.92)",
+    },
+    foregrounds: {
+      primary: "#000000",
+      secondary: "#000000",
+      success: "#000000",
+      warning: "#000000",
+      danger: "#000000",
+      info: "#000000",
+      muted: "#000000",
+    },
+    textColors: {
+      primary: "#6EE7B7",
+      secondary: "#FDBA74",
+      success: "#86EFAC",
+      warning: "#FDE047",
+      danger: "#FCA5A5",
+      info: "#67E8F9",
+      muted: "#A7BAB0",
+    },
+    spacing: {
+      xs: "4px",
+      sm: "8px",
+      md: "16px",
+      lg: "24px",
+      xl: "32px",
+      "2xl": "48px",
+    },
+    radius: {
+      xs: "4px",
+      sm: "6px",
+      md: "10px",
+      lg: "14px",
+      xl: "18px",
+      "2xl": "24px",
+    },
+    shadows: {
+      xs: "0 1px 2px rgba(0, 0, 0, 0.28)",
+      sm: "0 2px 6px rgba(0, 0, 0, 0.34)",
+      md: "0 6px 16px rgba(0, 0, 0, 0.4)",
+      lg: "0 12px 28px rgba(0, 0, 0, 0.46)",
+      xl: "0 20px 40px rgba(0, 0, 0, 0.52)",
+      "2xl": "0 28px 56px rgba(0, 0, 0, 0.6)",
+    },
+    typography: {
+      fontFamily:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      headingFontFamily:
+        '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      monoFontFamily:
+        'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+      fontSizes: {
+        xs: "12px",
+        sm: "14px",
+        md: "16px",
+        lg: "18px",
+        xl: "20px",
+        "2xl": "24px",
+      },
+      fontWeights: {
+        regular: "400",
+        medium: "500",
+        semibold: "600",
+        bold: "700",
+      },
+    },
+    effects: {
+      scanline: "transparent",
+      grid: "rgba(110, 231, 183, 0.08)",
+      glow: "rgba(110, 231, 183, 0.22)",
+      paperTexture: "none",
+      backdropBlur: "none",
+      pageBackground:
+        "radial-gradient(circle at 12% 0%, rgba(110, 231, 183, 0.08), transparent 45%)",
+    },
+  },
+};
